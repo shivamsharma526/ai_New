@@ -2,6 +2,8 @@ const app = require("./src/app");
 const {createServer} = require("http")
 const { Server } = require("socket.io");
 const main = require("./src/services/ai.service")
+require('dotenv').config()
+const PORT = process.env.PORT || 3000
 app.get("/" , (req,res)=>{
     res.send("hello world")
 })
@@ -44,4 +46,4 @@ let d =  socket.emit("ai_response" , prompt)
 })
 });
 
-httpServer.listen(3000);
+httpServer.listen(PORT  ,()=>{console.log(PORT)});
